@@ -1,0 +1,11 @@
+@model LoginForm
+<h2>Ingreso a YoPago</h2>
+<p>Use su cédula y su contraseña de YoPago para pagar sus compras de subastas.</p>
+<form method="post" asp-controller="EvtLoginPagos" asp-action="Index" asp-route-compra="@(ViewBag.Compra as string)">
+  <label for="Cedula">Cédula</label>
+  <input type="text" asp-for="Cedula" autocomplete="username" required />
+  <label for="Password">Contraseña</label>
+  <input type="password" asp-for="Password" autocomplete="current-password" required />
+  @if (ViewBag.Error is string err) { <div class="error">@err</div> }
+  <button type="submit">Ingresar</button>
+</form>

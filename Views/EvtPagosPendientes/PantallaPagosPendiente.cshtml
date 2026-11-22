@@ -1,0 +1,38 @@
+@using System.Globalization
+@model PagosPendientesVista
+@{ var cultura = CultureInfo.InvariantCulture; }
+<form class="salir" method="post" asp-controller="EvtLoginPagos" asp-action="Salir"><button type="submit">Salir</button></form>
+<h2>Hola, @Model.Nombre</h2>
+<h3>Pagos pendientes</h3>
+
+@if (!string.IsNullOrEmpty(Model.Mensaje))
+{
+  var esError = Model.Mensaje.StartsWith("No se pudo") || Model.Mensaje.StartsWith("No se encontró");
+  <div class="@(esError ? "error" : "ok")">@Model.Mensaje</div>
+}
+
+@if (Model.Pendientes.Count == 0)
+{
+  <p>No tiene compras pendientes de pago.</p>
+}
+else
+{
+  <table>
+    <thead><tr><th>Compra</th><th>Valor</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var p in Model.Pendientes)
+    {
+      <tr class="@(p.NumeroCompra == Model.CompraResaltada ? "resaltada" : "")">
+        <td>@p.NumeroCompra</td>
+        <td>$@p.Valor.ToString("N0", cultura)</td>
+        <td>
+          <form method="post" asp-controller="EvtPagosPendientes" asp-action="Pagar">
+            <input type="hidden" name="numeroCompra" value="@p.NumeroCompra" />
+            <button type="submit">Pagar</button>
+          </form>
+        </td>
+      </tr>
+    }
+    </tbody>
+  </table>
+}
